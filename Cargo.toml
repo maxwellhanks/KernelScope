@@ -1,1 +1,26 @@
+[workspace]
+resolver = "2"
 
+members = [
+    "kernelscope",
+    "kernelscope-common",
+    "kernelscope-ebpf",
+]
+
+default-members = [
+    "kernelscope",
+    "kernelscope-common",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[profile.release.package.kernelscope-ebpf]
+debug = 2
+codegen-units = 1
