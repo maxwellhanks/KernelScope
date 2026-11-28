@@ -1,0 +1,19 @@
+#![no_std]
+
+pub const EVENT_PROCESS_EXEC: u32 = 1;
+pub const EVENT_PROCESS_EXIT: u32 = 2;
+pub const EVENT_SCHED_SWITCH: u32 = 3;
+pub const EVENT_SCHED_WAKEUP: u32 = 4;
+pub const EVENT_SYSCALL_ENTER: u32 = 5;
+pub const EVENT_SYSCALL_EXIT: u32 = 6;
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct ProcessEvent {
+    pub timestamp_ns: u64,
+    pub pid: u32,
+    pub tid: u32,
+    pub event_type: u32,
+    pub cpu: u32,
+    pub comm: [u8; 16],
+}
