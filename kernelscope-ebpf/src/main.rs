@@ -4,6 +4,7 @@
 use aya_ebpf::{
     macros::{map, tracepoint},
     maps::RingBuf,
+    maps::PerCpuArray,
     programs::TracePointContext,
     helpers::{
         bpf_get_current_pid_tgid,
@@ -17,6 +18,20 @@ use kernelscope_common::{
     ProcessEvent,
     EVENT_PROCESS_EXEC,
 };
+
+mod scheduler;
+
+#[map]
+static DROPS: PerCpuArray<u64> = PerCpuArray::with_max_entries(1, 0);
+
+fn emit<T: 'static>(event: T) {
+    if let Some(mut entry) = EVENTS.reserve::<T>(0) {
+        entry.write(event);
+        event.submit(0);
+    } else if let Some(n) = DROPS.get_ptr_mut(0) {
+        unsafe { *n += 1};
+    }
+}
 
 #[map]
 static EVENTS: RingBuf =

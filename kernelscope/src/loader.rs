@@ -23,5 +23,13 @@ pub fn load() -> Result<Ebpf> {
         "sched_process_exec",
     )?;
 
+    // sanity handler run
+    let program: &mut TracePoint = ebpt
+        .program_mut("sched_switch")
+        .context("sched_switch not found")?
+        .try_into()?;
+    program.load()?;
+    program.attach("sched", "sched_switch")?;
+
     Ok(ebpf)
 }
