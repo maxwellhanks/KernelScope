@@ -1,1 +1,13 @@
+[package]
+name = "kernelscope-ebpf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
 
+[dependencies]
+aya-ebpf = { workspace = true }
+kernelscope-common = { workspace = true }
+
+[[bin]]
+name = "kernelscope-ebpf"
+path = "src/main.rs"

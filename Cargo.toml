@@ -24,3 +24,11 @@ codegen-units = 1
 [profile.release.package.kernelscope-ebpf]
 debug = 2
 codegen-units = 1
+
+[workspace.dependencies]
+anyhow = "1"
+aya = "0.14"
+aya-build = "0.2"
+aya-ebpf = "0.2"
+ratatui = "0.30"
+kernelscope-common = { path = "kernelscope-common" }
