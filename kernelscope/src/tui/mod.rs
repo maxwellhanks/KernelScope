@@ -1,5 +1,4 @@
 use std::time::{Duration, Instant};
-
 use anyhow::Result;
 use aya::Ebpf;
 use ratatui::{
@@ -8,7 +7,6 @@ use ratatui::{
     layout::{Constraint, Layout},
     widgets::{Block, Paragraph, Row, Table},
 };
-
 use crate::{
     collector::Collector,
     histogram::Histogram,
