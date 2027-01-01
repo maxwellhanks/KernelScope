@@ -4,7 +4,6 @@ const SUB_BITS: u32 = 4;
 const SUB: u64 = 1 << SUB_BITS;
 const BUCKETS: usize = (64 - SUB_BITS as usize + 1) * SUB as usize;
 
-// histogram
 pub struct Histogram {
     buckets: Vec<u64>,
     pub count: u64,
@@ -13,7 +12,7 @@ pub struct Histogram {
 
 impl Default for Histogram {
     fn default() -> Self {
-        Self { buckets: vec![0; BUCKETS], count: 0, max: 0 } 
+        Self { buckets: vec![0; BUCKETS], count: 0, max: 0 }
     }
 }
 
@@ -25,13 +24,13 @@ fn index(value: u64) -> usize {
     ((u64::from(shift) + 1) * SUB + (value >> shift) - SUB) as usize
 }
 
-fn upperbound(index: usize) -> u64 {
+fn upper_bound(index: usize) -> u64 {
     let index = index as u64;
     if index < SUB {
         return index;
     }
     let shift = index / SUB - 1;
-    ((SUB + index % SUB) >> shift) + ((1 << shift) - 1)
+    ((SUB + index % SUB) << shift) + ((1 << shift) - 1)
 }
 
 impl Histogram {
@@ -57,14 +56,15 @@ impl Histogram {
     }
 }
 
-//some basic tests
+//sometests
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn percentiles_are_close() {
         let mut h = Histogram::default();
-        (1..=100_000).for_each(|v: u64| h.record(v));
+        (1..=100_000).for_each(|v| h.record(v));
         for (p, exact) in [(50.0, 50_000.0), (99.0, 99_000.0)] {
             let error = (h.percentile(p) as f64 - exact).abs() / exact;
             assert!(error < 0.0625, "p{p}: {error}");
