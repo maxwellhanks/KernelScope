@@ -1,8 +1,10 @@
-# KernelScope
+[Screencast_20270101_155420.webm](https://github.com/user-attachments/assets/bf38b503-eecc-4914-a240-85a28b375ea9)# KernelScope
 
 A Linux observability and performance profiling tool written in Rust, using eBPF.
 
 CPU usage alone doesn't explain why a program is slow. KernelScope aims to show whether its time is spent running on the CPU, waiting to be scheduled or blocked on a resource, by tracing kernel events without modifying the kernel.
+
+[Screencast_20270101_155420.webm](https://github.com/user-attachments/assets/f04383f3-6b80-4414-a2ed-48f35210ee76)
 
 ## Status
 
