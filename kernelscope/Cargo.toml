@@ -1,0 +1,16 @@
+[package]
+name = "kernelscope"
+version.workspace = true
+edition.workspace = true
+licence.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+aya = { workspace = true }
+kernelscope-common = { workspace = true }
+ratatui = { workspace = true }
+
+[build-dependencies]
+anyhow = {workspace = true }
+aya-build = { workspace = true }
+kernelscope-ebpf = { path = "../kernelscope-ebpf" }
