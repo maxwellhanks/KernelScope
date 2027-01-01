@@ -1,0 +1,20 @@
+name: run
+
+on: [push, workflow_dispatch]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust roolchains
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup toolchain install nightly --profile minimal --component rust-src
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: bpf-linker
+      - name: Unit tests
+        run: cargo test --release
+      - name: Trace the runner for 10 seconds
+        run: cargo run --release -- --headless 10
