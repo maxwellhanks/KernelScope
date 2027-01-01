@@ -1,4 +1,4 @@
-[Screencast_20270101_155420.webm](https://github.com/user-attachments/assets/bf38b503-eecc-4914-a240-85a28b375ea9)# KernelScope
+# KernelScope
 
 A Linux observability and performance profiling tool written in Rust, using eBPF.
 
