@@ -1,18 +1,14 @@
-mod loader;
 mod collector;
+mod histogram;
+mod loader;
 mod metrics;
+mod tui;
 
-use anyhow::Result;
+use std::time::{Duration, Instant};
+use anyhow::{Result, bail};
+use collector::Collector;
 
-#[tokio::main]
-async fn main() -> Result<()> {
-    let mut ebpf = loader::load()?;
-
-    println!("KernelScope v0.1");
-    println!("Monitoring process execution...");
-    println!("Press Ctrl+C to exit.\n");
-
-    collector::run(&mut ebpf).await?;
-
-    Ok(())
+fn main() -> Result <()> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let headless = match args.iter().map(String::as_str).collect::<Vec<_ = &
 }
