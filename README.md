@@ -6,16 +6,17 @@ CPU usage alone doesn't explain why a program is slow. KernelScope aims to show 
 
 ## Status
 
-Early development. Process execution and scheduler tracing are being built first.
+Early development. Working now:
 
-## Planned features
+- Process fork, exec and exit tracking
+- Per-thread CPU time, runnable delay and blocked time
+- Latency distributions with percentiles (within about 6%)
+- Terminal dashboard using [Ratatui](https://ratatui.rs)
+- Dropped-event count, eBPF run time and user-space CPU use
 
-- Process and thread lifecycle tracking
-- CPU time, scheduling latency and blocked time per thread
-- System call and selected I/O latency
-- Latency histograms
-- Interactive terminal dashboard using [Ratatui](https://ratatui.rs)
-- JSON and CSV export
+Planned: system call and block I/O latency, filtering, JSON and CSV export.
+
+Limitations: time is counted from the first scheduler event seen for a thread; "blocked" covers all kinds of sleep; the overhead figure excludes tracepoint dispatch cost.
 
 ## Project layout
 
@@ -33,8 +34,12 @@ You'll need Linux 5.8 or later and root access.
 rustup toolchain install stable
 rustup toolchain install nightly --component rust-src
 cargo install bpf-linker
-cargo run --release
+cargo run --release                     # dashboard: s to sort, q to quit
+cargo run --release -- --headless 10    # print a 10 second report
+cargo test --release
 ```
+
+The workflow in `.github/workflows/ci.yml` runs the tests and a headless trace on every push.
 
 ## Acknowledgements
 
